@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import akangaPairEmblem from '../assets/images/akanga_pair_emblem_1797747150633.jpg';
 
 interface AkangaEmblemProps {
   className?: string;
@@ -90,7 +91,7 @@ export function AkangaEmblem({ className = '' }: AkangaEmblemProps) {
       />
       <div className="relative h-full w-full overflow-hidden rounded-full ring-1 ring-[#00E676]/40 shadow-[0_0_40px_rgba(0,230,118,0.14)]">
         <img
-          src="/src/assets/images/akanga_pair_emblem_1797747150633.jpg"
+          src={akangaPairEmblem}
           alt="Akanga roa — Deux pintades malgaches (mâle et femelle) face à face"
           referrerPolicy="no-referrer"
           onError={() => setImageError(true)}

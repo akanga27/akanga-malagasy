@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import wildAkangaAvatar from '../assets/images/wild_akanga_avatar_1797761474457.jpg';
 
 interface AkangaHeaderLogoProps {
   className?: string;
@@ -30,7 +31,7 @@ export function AkangaHeaderLogo({ className = '' }: AkangaHeaderLogoProps) {
           </svg>
         ) : (
           <img
-            src="/src/assets/images/wild_akanga_avatar_1797761474457.jpg"
+            src={wildAkangaAvatar}
             alt="Akanga sauvage au plumage noir tacheté de blanc"
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}
