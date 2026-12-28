@@ -1,0 +1,6 @@
+{
+  "name": "AKANGA",
+  "description": "AKANGA MALAGASY — Simulateur éducatif d'arbitrage triangulaire crypto avec TS1 et TS2.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

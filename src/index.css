@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #050a08;
+  --color-surface: #0a120f;
+  --color-surface-elevated: #0f1b16;
+  --color-neon-green: #00e676;
+  --color-vivid-emerald: #10b981;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: #050a08;
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tontolon'ny Akanga — Maintso Marevaka: deep charcoal with pearled white & vivid green feather speckles */
+.akanga-plumage-bg {
+  background-color: #050a08;
+  background-image:
+    radial-gradient(rgba(241, 245, 249, 0.065) 1px, transparent 1.25px),
+    radial-gradient(rgba(0, 230, 118, 0.09) 1px, transparent 1.35px),
+    radial-gradient(rgba(16, 185, 129, 0.055) 0.9px, transparent 1.15px),
+    radial-gradient(circle at 50% 0%, rgba(0, 230, 118, 0.085), transparent 48%),
+    radial-gradient(circle at 85% 88%, rgba(16, 185, 129, 0.055), transparent 40%);
+  background-size: 38px 38px, 60px 60px, 26px 26px, 100% 100%, 100% 100%;
+  background-position: 0 0, 19px 27px, 11px 8px, 0 0, 0 0;
+}
+
+/* Subtle pearled border accent line inspired by akanga wing spots in vivid green */
+.akanga-feather-rule {
+  background-image: radial-gradient(circle, rgba(0, 230, 118, 0.7) 1.2px, transparent 1.5px);
+  background-size: 10px 4px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* Subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050a08;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 230, 118, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 230, 118, 0.55);
+}
+
+/* Screen transition entrance */
+@keyframes screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-screen-enter {
+  animation: screen-enter 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Vivid Maintso Marevaka glow for the START button */
+@keyframes green-glow {
+  0%, 100% {
+    box-shadow: 0 0 22px rgba(0, 230, 118, 0.36), 0 8px 28px rgba(0, 0, 0, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 230, 118, 0.68), 0 10px 32px rgba(0, 0, 0, 0.5);
+  }
+}
+
+.animate-green-glow {
+  animation: green-glow 2.6s ease-in-out infinite;
+}
+
+/* Vivid ready-to-claim button pulse */
+@keyframes claim-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.65), 0 6px 20px rgba(0, 230, 118, 0.34);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(0, 230, 118, 0), 0 8px 28px rgba(0, 230, 118, 0.58);
+    transform: scale(1.015);
+  }
+}
+
+.animate-claim-pulse {
+  animation: claim-pulse 1.4s ease-in-out infinite;
+}
+
+.credits-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 230, 118, 0.25) transparent;
+}
+
+@keyframes flash-confirm {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.animate-flash-confirm {
+  animation: flash-confirm 1.4s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-screen-enter,
+  .animate-green-glow,
+  .animate-claim-pulse,
+  .animate-flash-confirm {
+    animation: none !important;
+  }
+}
