@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/akanga-malagasy/',
+    base: '/Akanga-Malagashi/',
     build: {
       outDir: 'dist',
     },
